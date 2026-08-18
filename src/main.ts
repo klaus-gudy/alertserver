@@ -10,8 +10,9 @@ async function bootstrap() {
   const swaggerConfig = new DocumentBuilder()
     .setTitle('AlertServer API')
     .setDescription(
-      'Notification service. Currently exposes the WhatsApp Cloud API integration: ' +
-        'the Meta webhook (verification + inbound events) and a manual test endpoint for sending messages.',
+      'Notification service. Currently exposes the WhatsApp Cloud API integration ' +
+        '(Meta webhook verification/inbound events plus a manual test endpoint) and ' +
+        'SMS sending via Notify Africa.',
     )
     .setVersion('1.0')
     .addTag(
@@ -21,6 +22,10 @@ async function bootstrap() {
     .addTag(
       'whatsapp-testing',
       'Manual endpoint for exercising outbound sends during development',
+    )
+    .addTag(
+      'sms',
+      'Outbound SMS via the configured SmsProvider (Notify Africa)',
     )
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);

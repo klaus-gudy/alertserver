@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { SmsModule } from './sms/sms.module';
 import { WhatsAppModule } from './whatsapp/whatsapp.module';
 
 @Module({
@@ -10,6 +11,7 @@ import { WhatsAppModule } from './whatsapp/whatsapp.module';
     ConfigModule.forRoot({ isGlobal: true }),
     EventEmitterModule.forRoot(),
     WhatsAppModule,
+    SmsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
