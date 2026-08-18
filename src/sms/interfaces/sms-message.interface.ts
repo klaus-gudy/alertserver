@@ -8,4 +8,5 @@ export interface SmsSendResult {
   status: string;
   phoneNumber: string;
   raw?: unknown;
+  notificationId?: string | null;
 }

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsString, Matches } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 
 export class SendSmsDto {
   @ApiProperty({
@@ -21,4 +21,14 @@ export class SendSmsDto {
   @IsString()
   @IsNotEmpty()
   message: string;
+
+  @ApiProperty({
+    description:
+      'Optional caller-supplied id to correlate this notification with your own business event (e.g. an order id)',
+    example: 'order-58312',
+    required: false,
+  })
+  @IsOptional()
+  @IsString()
+  referenceId?: string;
 }
